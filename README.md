@@ -29,13 +29,13 @@ The classifier produces five logits. Softmax turns them into probabilities for g
 
 ## Data and evaluation
 
-The [training script](aiml/scripts/train_and_calibrate.py) includes a synthetic fundus image generator. The [reproducibility record](REPRODUCIBILITY_RECORD.md) names a patient-stratified cohort and reports validation and held-out test results. The cohort name alone does not establish the origin of the images.
+The [training script](aiml/scripts/train_and_calibrate.py) generates 200 synthetic fundus images representing both eyes of 100 simulated patients. It assigns 70 patients to training, 15 to validation and 15 to testing. This setup tests the pipeline on generated examples. It does not establish performance on real retinal photographs.
 
 | Evaluation question | What to check before interpreting results |
 | --- | --- |
 | Which images were evaluated? | Identify the source, sample counts and synthetic or real status of each split. |
 | Were splits independent? | Check patient identifiers across training, validation and test splits. For generated samples, document how related variants were grouped. |
-| Which threshold produced the results? | The root release records list 0.19. A training commit mentions 0.17. Match the checkpoint, configuration and evaluation output before comparing scores. |
+| Which threshold produced the results? | The script uses 0.17 during epoch validation, then calibrates a threshold for final evaluation. The [release manifest](AI_RELEASE_MANIFEST.md) records 0.19 for the frozen model. |
 | Does fusion improve performance? | Compare the fused model with image-only and engineered-feature-only baselines on the same held-out examples. |
 
 For a reproducible comparison, report sensitivity and specificity at the chosen validation threshold alongside the held-out confusion matrix. Keep synthetic and real-image results separate.
